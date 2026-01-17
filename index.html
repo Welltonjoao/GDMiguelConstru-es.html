@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GD Miguel Construções - Qualidade que se vê, confiança que se constrói. Especialistas em construção civil em Viana, Zango II e Zango III.">
+    <title>GD Miguel Construções | Construir com Excelência em Angola</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-black: #0a0a0a;
+            --graphite: #1a1a1a;
+            --anthracite: #2d2d2d;
+            --gold: #d4af37;
+            --gold-hover: #b8941f;
+            --concrete: #8a8a8a;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--primary-black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-black);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-icon {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--anthracite);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--primary-black);
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9)), 
+                        url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            padding: 0 5%;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero .highlight {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 2.5vw, 24px);
+            color: var(--concrete);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--concrete);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--primary-black);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--concrete);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--concrete);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: var(--graphite);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .trust-item {
+            padding: 40px;
+            border: 1px solid var(--anthracite);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .trust-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .trust-icon {
+            font-size: 48px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .trust-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .trust-text {
+            color: var(--concrete);
+            line-height: 1.6;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .service-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover .service-image {
+            transform: scale(1.1);
+        }
+
+        .service-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 30px;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.95), transparent);
+        }
+
+        .service-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .service-description {
+            color: var(--concrete);
+            font-size: 16px;
+        }
+
+        /* Why Choose Us */
+        .why-section {
+            background: var(--graphite);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            align-items: start;
+        }
+
+        .why-item {
+            text-align: center;
+        }
+
+        .why-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .why-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .why-text {
+            color: var(--concrete);
+            line-height: 1.6;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--graphite);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--anthracite);
+            position: relative;
+        }
+
+        .review-quote {
+            font-size: 24px;
+            color: var(--gold);
+            position: absolute;
+            top: 20px;
+            left: 30px;
+        }
+
+        .review-text {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 30px 0;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-black);
+        }
+
+        .review-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .review-rating {
+            color: var(--gold);
+        }
+
+        /* Local Authority */
+        .local-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .local-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .local-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .local-text {
+            font-size: 24px;
+            line-height: 1.6;
+            margin: 40px 0;
+            color: var(--concrete);
+        }
+
+        .local-areas {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 60px 0;
+        }
+
+        .area-tag {
+            background: var(--gold);
+            color: var(--primary-black);
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)), 
+                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cta-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 56px);
+            margin-bottom: 20px;
+        }
+
+        .cta-text {
+            font-size: 20px;
+            color: var(--concrete);
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons-large {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 20px 50px;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--graphite);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--anthracite);
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            color: var(--concrete);
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-item i {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--anthracite);
+            color: var(--concrete);
+            font-size: 14px;
+        }
+
+        .footer-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .trust-badges {
+                gap: 20px;
+            }
+
+            .cta-buttons,
+            .cta-buttons-large {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .local-areas {
+                gap: 20px;
+            }
+
+            .area-tag {
+                font-size: 16px;
+                padding: 12px 24px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        /* Form Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--graphite);
+            padding: 50px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: var(--concrete);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--gold);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--anthracite);
+            background: var(--anthracite);
+            color: var(--white);
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-icon"></div>
+            <div>GD Miguel Construções</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">GD Miguel</a>
+            <a href="#orcamento" class="nav-cta">Solicitar Orçamento</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content fade-in-up">
+            <h1>Construímos o Seu Futuro<br><span class="highlight">À Primeira</span></h1>
+            <p class="hero-subtitle">Engenharia Civil de Excelência em Viana, Zango II e Zango III</p>
+            
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="stars">★★★★★</span>
+                    <span><strong>5,0</strong> Avaliação</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Atuação Local</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-certificate"></i>
+                    <span>100% Satisfação</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="tel:+244923456789" class="btn btn-primary">
+                    <i class="fas fa-phone"></i>
+                    Ligar Agora
+                </a>
+                <a href="https://wa.me/244923456789" target="_blank" class="btn btn-secondary">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+                <button class="btn btn-primary" onclick="openModal()">
+                    <i class="fas fa-file-invoice"></i>
+                    Solicitar Orçamento
+                </button>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Trust & Credibility -->
+    <section class="trust-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">A Confiança que Construímos</h2>
+                <p class="section-subtitle">Cada projeto é um compromisso de excelência. Cada cliente é uma parceria de confiança.</p>
+            </div>
+            
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="trust-title">Avaliação Perfeita</h3>
+                    <p class="trust-text">5,0 ★★★★★ baseado em avaliações reais de clientes que confiaram os seus projetos mais importantes.</p>
+                </div>
+                
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="trust-title">Pontualidade Garantida</h3>
+                    <p class="trust-text">Cumprimos rigorosamente os prazos acordados. O seu projeto entregue no tempo certo, sem surpresas.</p>
+                </div>
+                
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="trust-title">Transparência Total</h3>
+                    <p class="trust-text">Processos claros, orçamentos detalhados e comunicação constante em todas as fases da obra.</p>
+                </div>
+                
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="trust-title">Qualidade Superior</h3>
+                    <p class="trust-text">Materiais premium e execução precisa. Detalhes que fazem a diferença em cada projeto entregue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Serviços de Construção</h2>
+                <p class="section-subtitle">Soluções completas em engenharia civil, desde o planeamento até à entrega final.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Construção de Residências" class="service-image">
+                    <div class="service-overlay">
+                        <h3 class="service-title">Construção de Residências</h3>
+                        <p class="service-description">Casas personalizadas, projetadas e construídas com excelência para o seu conforto e segurança.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1546412414-8035e1776cfe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Obras Civis" class="service-image">
+                    <div class="service-overlay">
+                        <h3 class="service-title">Obras Civis</h3>
+                        <p class="service-description">Infraestruturas robustas e duradouras, desde fundações até estruturas complexas.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Reformas e Acabamentos" class="service-image">
+                    <div class="service-overlay">
+                        <h3 class="service-title">Reformas e Acabamentos</h3>
+                        <p class="service-description">Transformação completa de espaços com acabamentos premium e design sofisticado.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Planeamento" class="service-image">
+                    <div class="service-overlay">
+                        <h3 class="service-title">Planeamento e Execução</h3>
+                        <p class="service-description">Gestão completa do projeto, desde o conceito inicial até à entrega das chaves.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1565615843918-09c8e7c50c9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Projetos Personalizados" class="service-image">
+                    <div class="service-overlay">
+                        <h3 class="service-title">Projetos Personalizados</h3>
+                        <p class="service-description">Soluções sob medida para necessidades específicas, com criatividade e precisão técnica.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Por Que Escolher a GD Miguel?</h2>
+                <p class="section-subtitle">Diferenciais que transformam projetos em realidades excedendo expectativas.</p>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-number">01</div>
+                    <h3 class="why-title">Compromisso com Prazos</h3>
+                    <p class="why-text">Atrasos não são uma opção. Cumprimos cada etapa no tempo acordado, com rigor e profissionalismo.</p>
+                </div>
+                
+                <div class="why-item">
+                    <div class="why-number">02</div>
+                    <h3 class="why-title">Materiais Premium</h3>
+                    <p class="why-text">Selecionamos apenas materiais de primeira qualidade, garantindo durabilidade e excelência estética.</p>
+                </div>
+                
+                <div class="why-item">
+                    <div class="why-number">03</div>
+                    <h3 class="why-title">Equipa Experiente</h3>
+                    <p class="why-text">Profissionais qualificados e experientes, dedicados a entregar o melhor resultado em cada detalhe.</p>
+                </div>
+                
+                <div class="why-item">
+                    <div class="why-number">04</div>
+                    <h3 class="why-title">Execução Precisa</h3>
+                    <p class="why-text">Técnica apurada e atenção meticulosa a cada aspecto construtivo, do início ao fim.</p>
+                </div>
+                
+                <div class="why-item">
+                    <div class="why-number">05</div>
+                    <h3 class="why-title">Confiança Construída</h3>
+                    <p class="why-text">Projeto após projeto, construímos não apenas obras, mas relações de confiança duradouras.</p>
+                </div>
+                
+                <div class="why-item">
+                    <div class="why-number">06</div>
+                    <h3 class="why-title">Garantia de Qualidade</h3>
+                    <p class="why-text">Garantimos a qualidade de cada obra entregue, com suporte e acompanhamento pós-conclusão.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O Que Dizem os Nossos Clientes</h2>
+                <p class="section-subtitle">100% de satisfação. Avaliação perfeita baseada em resultados reais.</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <i class="fas fa-quote-left review-quote"></i>
+                    <p class="review-text">"Profissionalismo excepcional! Entregaram a nossa casa exactamente no prazo combinado. Cada detalhe foi executado com perfeição. Recomendo sem hesitar."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">JM</div>
+                        <div class="review-info">
+                            <h4>João Miguel</h4>
+                            <div class="review-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <i class="fas fa-quote-left review-quote"></i>
+                    <p class="review-text">"A transparência durante toda a obra foi impressionante. Sabia exactamente onde o meu dinheiro estava a ser investido. Resultado final superou expectativas."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">AC</div>
+                        <div class="review-info">
+                            <h4>Ana Costa</h4>
+                            <div class="review-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <i class="fas fa-quote-left review-quote"></i>
+                    <p class="review-text">"Qualidade superior! A equipa é extremamente competente e respeitosa. A obra ficou impecável e o valor investido valeu cada Kwanza."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">PC</div>
+                        <div class="review-info">
+                            <h4>Pedro Carvalho</h4>
+                            <div class="review-rating">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Authority -->
+    <section class="local-section">
+        <div class="local-bg"></div>
+        <div class="container">
+            <div class="local-content">
+                <h2 class="section-title">Referência em Construção em Viana</h2>
+                <p class="local-text">
+                    Atuamos directamente em <strong>Viana, Zango II e Zango III</strong>, garantindo proximidade, 
+                    rapidez de resposta e conhecimento profundo das especificidades locais. 
+                    Somos a escolha certa para quem valoriza qualidade e confiança na região.
+                </p>
+                
+                <div class="local-areas">
+                    <div class="area-tag">Viana</div>
+                    <div class="area-tag">Zango II</div>
+                    <div class="area-tag">Zango III</div>
+                </div>
+                
+                <p class="local-text">
+                    Estamos ao lado dos nossos clientes, desde o primeiro contacto até à entrega das chaves. 
+                    Construímos não apenas obras, mas a confiança da comunidade que servimos.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strong CTA -->
+    <section class="cta-section" id="orcamento">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Pronto para Construir com Quem Realmente Entrega?</h2>
+                <p class="cta-text">Não adie o seu projeto. Peça o seu orçamento hoje e dê o primeiro passo para realizar o seu sonho.</p>
+                
+                <div class="cta-buttons-large">
+                    <a href="tel:+244923456789" class="btn btn-primary btn-large">
+                        <i class="fas fa-phone"></i>
+                        +244 923 456 789
+                    </a>
+                    <a href="https://wa.me/244923456789" target="_blank" class="btn btn-secondary btn-large">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </a>
+                    <button class="btn btn-primary btn-large" onclick="openModal()">
+                        <i class="fas fa-file-invoice"></i>
+                        Pedir Orçamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#hero" class="footer-logo">GD Miguel Construções</a>
+                
+                <div class="footer-info">
+                    <div class="footer-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+244 923 456 789</span>
+                    </div>
+                    <div class="footer-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Viana – Zango II e Zango III, Angola</span>
+                    </div>
+                    <div class="footer-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Seg–Sex: 8h–18h | Sáb: 8h–13h</span>
+                    </div>
+                </div>
+                
+                <p class="footer-tagline">
+                    GD Miguel Construções — Qualidade que se vê, confiança que se constrói.
+                </p>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2024 GD Miguel Construções. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 20px;">Solicitar Orçamento</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Descreva o Seu Projeto</label>
+                    <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Enviar Pedido
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Loader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Navbar scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Modal
+        function openModal() {
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Preparar mensagem para WhatsApp
+            const message = `NOVO PEDIDO DE ORÇAMENTO:
+            
+Nome: ${data.nome}
+Telefone: ${data.telefone}
+Email: ${data.email || 'Não fornecido'}
+
+Projeto: ${data.mensagem}`;
+
+            // Abrir WhatsApp com os dados preenchidos
+            const whatsappUrl = `https://wa.me/244923456789?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            closeModal();
+            
+            // Mostrar mensagem de confirmação
+            alert('Obrigado pelo seu pedido! Será redirecionado para o WhatsApp para concluir o envio.');
+            
+            // Limpar formulário
+            this.reset();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
